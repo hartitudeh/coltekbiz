@@ -35,10 +35,12 @@
       <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="blog/" >Blog</a>
         <a href="#services">Services</a>
         <a href="#pricing">Cards & Tokens</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
+        <!-- <a href="blog/" class="btn btn-blog-nav nav-cta">Blog</a> -->
         <a href="#contact" class="btn btn-orange contact-btn nav-cta">Book a Service</a>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="Open menu">
@@ -240,6 +242,21 @@
     </div>
   </section>
 
+  <!-- Latest Blog Preview -->
+  <section class="section" id="blog-preview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Exam Updates &amp; Guides</span>
+        <h2>Latest from Our Blog</h2>
+        <p>Stay informed on JAMB, WAEC, NECO, NYSC checklists and ICT tips straight from our CBT centre.</p>
+      </div>
+      <div class="home-blog-grid" id="homeBlogGrid"></div>
+      <div class="home-blog-cta reveal">
+        <a href="blog/" class="btn btn-blue">Explore Full Blog →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section alt" id="faq">
     <div class="container narrow">
@@ -327,7 +344,7 @@
       </div>
       <div>
         <h5>Quick Links</h5><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Cards &
-          Tokens</a><a href="#faq">FAQ</a>
+          Tokens</a><a href="blog/">Blog</a><a href="#faq">FAQ</a>
       </div>
       <div>
         <h5>Services</h5><a href="#services">JAMB / WAEC / NECO</a><a href="#services">NYSC & NERD</a><a
@@ -340,13 +357,14 @@
             class="btn btn-orange">→</button></form>
       </div>
     </div>
-    <div class="copy">&copy; <span id="year"></span> Coltekbiz. All rights reserved.</div>
+    <div class="copy">&copy; <span id="year"></span> Coltekbiz. All rights reserved. · <a href="admin/" style="color:#b7c4ec;text-decoration:underline;text-underline-offset:3px;">Admin Portal</a></div>
   </footer>
 
   <a href="https://wa.me/2348033243597" class="wa-float" target="_blank" aria-label="WhatsApp">💬</a>
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
   <div class="toast" id="toast"></div>
 
+  <script src="blog-store.js"></script>
   <script src="script.js"></script>
 </body>
 

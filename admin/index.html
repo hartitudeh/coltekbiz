@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../assets/logo.png" />
+  <title>Admin Dashboard | Coltekbiz Blog Manager</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../admin.css" />
+</head>
+
+<body class="admin-body">
+  <!-- ================= LOGIN GATE ================= -->
+  <section class="login-screen" id="loginScreen">
+    <div class="hero-shape s1"></div>
+    <div class="hero-shape s2"></div>
+
+    <div class="login-card" id="loginCard">
+      <div class="login-brand">
+        <img src="../assets/logo.png" alt="Coltekbiz Logo" class="login-logo" />
+        <span class="login-badge">Admin Portal</span>
+      </div>
+
+      <h1>Sign In to Dashboard</h1>
+      <p class="login-subtitle">Enter your administrator credentials to manage and publish posts to the Coltekbiz Blog.</p>
+
+      <div class="login-error hidden" id="loginError" role="alert"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" name="username" placeholder="Enter username" required autofocus />
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="adminPassword" name="password" placeholder="Enter password" required />
+            <button type="button" class="toggle-pw" id="togglePasswordBtn" aria-label="Show password">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="rememberSession" />
+          <span>Keep me signed in on this browser</span>
+        </label>
+
+        <button type="submit" class="btn btn-orange full login-submit">Sign In to Admin Dashboard</button>
+      </form>
+
+      <div class="login-footer-links">
+        <a href="../index.html">← Back to Main Website</a>
+        <a href="../blog/">View Blog Page →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN DASHBOARD ================= -->
+  <div class="admin-shell hidden" id="adminShell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-head">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../assets/logo.png" alt="Coltekbiz" />
+          <div>
+            <strong>Coltekbiz</strong>
+            <small>Admin Dashboard</small>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebarCloseBtn" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="overview">
+          <span class="nav-ico">📊</span>
+          <span>Dashboard &amp; Posts</span>
+        </button>
+        <button type="button" class="nav-item" data-section="composer">
+          <span class="nav-ico">✍️</span>
+          <span id="composerNavLabel">Publish New Post</span>
+        </button>
+        <button type="button" class="nav-item" data-section="tools">
+          <span class="nav-ico">⚙️</span>
+          <span>Backup &amp; Tools</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="../blog/" target="_blank" rel="noopener" class="nav-item">
+          <span class="nav-ico">📰</span>
+          <span>Open Live Blog ↗</span>
+        </a>
+        <a href="../index.html" target="_blank" rel="noopener" class="nav-item">
+          <span class="nav-ico">🏠</span>
+          <span>View Main Website ↗</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-pill">
+          <div class="admin-avatar">CB</div>
+          <div>
+            <strong id="loggedInUser">coltekbiz</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+        <button type="button" class="logout-btn" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="admin-main">
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="pageHeading">Blog Dashboard</h2>
+            <p class="sync-status"><span class="sync-dot"></span> Live Sync Active — Posts appear immediately on the Blog page</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="../blog/" target="_blank" rel="noopener" class="btn-ghost-blue">View Live Blog ↗</a>
+          <button type="button" class="btn btn-orange top-new-btn" id="quickNewPostBtn">+ New Post</button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <div class="admin-content">
+        <!-- SECTION: OVERVIEW & POSTS LIST -->
+        <section id="section-overview" class="admin-section">
+          <!-- KPI Stats -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon blue">📝</div>
+              <div>
+                <span class="kpi-label">Total Articles</span>
+                <strong class="kpi-value" id="statTotal">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green">🚀</div>
+              <div>
+                <span class="kpi-label">Published Live</span>
+                <strong class="kpi-value" id="statPublished">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon orange">📄</div>
+              <div>
+                <span class="kpi-label">Drafts</span>
+                <strong class="kpi-value" id="statDrafts">0</strong>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon purple">👁</div>
+              <div>
+                <span class="kpi-label">Total Reads</span>
+                <strong class="kpi-value" id="statViews">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Publish CTA Banner -->
+          <div class="quick-banner">
+            <div>
+              <h3>Ready to publish a new blog post?</h3>
+              <p>Everything you publish uploads straight to the public Blog page immediately for users to view and read.</p>
+            </div>
+            <button type="button" class="btn btn-orange" id="bannerWriteBtn">Write a Blog Post →</button>
+          </div>
+
+          <!-- Posts Management Card -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>All Blog Posts</h3>
+                <p>Edit, publish, feature, or delete articles in real time.</p>
+              </div>
+              <div class="table-filters">
+                <input type="search" id="adminSearch" placeholder="Search posts..." aria-label="Search posts" />
+                <select id="adminStatusFilter" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Drafts</option>
+                </select>
+                <select id="adminCategoryFilter" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="posts-list-wrap" id="adminPostsList"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: COMPOSER (CREATE / EDIT POST) -->
+        <section id="section-composer" class="admin-section hidden">
+          <div class="panel-card composer-card">
+            <div class="panel-header composer-header">
+              <div>
+                <span class="eyebrow" id="composerModeEyebrow">New Article</span>
+                <h3 id="composerHeading">Create &amp; Publish Blog Post</h3>
+              </div>
+              <div class="composer-tabs">
+                <button type="button" class="tab-btn active" data-composer-tab="write">✏️ Write</button>
+                <button type="button" class="tab-btn" data-composer-tab="preview">👁 Live Preview</button>
+              </div>
+            </div>
+
+            <!-- Write Mode -->
+            <form id="postForm" class="composer-form">
+              <input type="hidden" id="editingPostId" value="" />
+
+              <div class="composer-grid">
+                <!-- Left Main Column -->
+                <div class="composer-main-col">
+                  <div class="field-group">
+                    <label for="postTitle">Post Title <span class="req">*</span></label>
+                    <input type="text" id="postTitle" placeholder="e.g. 2026 JAMB UTME Registration Dates & Requirements"
+                      required maxlength="160" />
+                    <small class="slug-preview">Blog URL preview: <span id="slugPreview">coltekbiz.com/blog/?post=your-post-title</span></small>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="postExcerpt">Short Summary / Excerpt <small class="opt">(optional — auto-generated if blank)</small></label>
+                    <textarea id="postExcerpt" rows="2" maxlength="260"
+                      placeholder="A brief 1–2 sentence hook shown on the blog listing cards..."></textarea>
+                  </div>
+
+                  <div class="field-group">
+                    <div class="label-row">
+                      <label for="postContent">Article Content <span class="req">*</span></label>
+                      <span class="word-counter" id="wordCounter">0 words · 1 min read</span>
+                    </div>
+
+                    <!-- Formatting Toolbar -->
+                    <div class="format-toolbar" role="toolbar" aria-label="Formatting tools">
+                      <button type="button" data-fmt="h2" title="Insert Section Heading">H2 Heading</button>
+                      <button type="button" data-fmt="h3" title="Insert Subheading">H3 Subheading</button>
+                      <button type="button" data-fmt="bold" title="Bold text"><strong>B</strong> Bold</button>
+                      <button type="button" data-fmt="list" title="Insert Bullet List">• Bullet List</button>
+                      <button type="button" data-fmt="quote" title="Insert Callout Quote">“ Quote</button>
+                    </div>
+
+                    <textarea id="postContent" rows="13" required
+                      placeholder="Write your full blog post here...&#10;&#10;Tips:&#10;Use ## for Section Headings&#10;Use - for bullet points&#10;Use **word** for bold highlights&#10;Use > for highlighted tips or notices"></textarea>
+                  </div>
+                </div>
+
+                <!-- Right Settings Column -->
+                <div class="composer-side-col">
+                  <div class="side-box">
+                    <h4>Post Settings</h4>
+
+                    <div class="field-group">
+                      <label for="postCategory">Category <span class="req">*</span></label>
+                      <select id="postCategory" required></select>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="postAuthor">Author Name</label>
+                      <input type="text" id="postAuthor" value="Coltekbiz Editorial" placeholder="Coltekbiz Editorial" />
+                    </div>
+
+                    <div class="field-group">
+                      <label for="postTags">Tags <small class="opt">(comma separated)</small></label>
+                      <input type="text" id="postTags" placeholder="JAMB, UTME, Registration, Lagos" />
+                    </div>
+
+                    <div class="field-group">
+                      <label for="postStatus">Visibility</label>
+                      <select id="postStatus">
+                        <option value="published">Published (Live Immediately)</option>
+                        <option value="draft">Draft (Hidden from Public)</option>
+                      </select>
+                    </div>
+
+                    <label class="switch-row">
+                      <input type="checkbox" id="postFeatured" />
+                      <span>Feature this article at the top of the Blog page</span>
+                    </label>
+                  </div>
+
+                  <!-- Cover Image Uploader -->
+                  <div class="side-box">
+                    <h4>Cover Image</h4>
+
+                    <div class="upload-dropzone" id="uploadDropzone">
+                      <input type="file" id="coverFileInput" accept="image/*" hidden />
+                      <div class="dropzone-inner" id="dropzonePlaceholder">
+                        <span class="dropzone-ico">🖼️</span>
+                        <p><strong>Click to upload</strong> or drag an image here</p>
+                        <small>JPG, PNG, or WebP (auto-optimized)</small>
+                      </div>
+                      <div class="cover-preview-box hidden" id="coverPreviewBox">
+                        <img id="coverPreviewImg" alt="Cover preview" />
+                        <button type="button" class="remove-cover-btn" id="removeCoverBtn">Remove Image</button>
+                      </div>
+                    </div>
+
+                    <div class="or-divider"><span>OR paste image URL</span></div>
+
+                    <input type="url" id="coverUrlInput" placeholder="https://example.com/image.jpg" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Action Bar -->
+              <div class="composer-actions">
+                <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel &amp; Back</button>
+                <div class="composer-actions-right">
+                  <button type="button" class="btn-outline-blue" id="saveDraftBtn">Save as Draft</button>
+                  <button type="submit" class="btn btn-orange" id="publishPostBtn">🚀 Publish to Blog Immediately</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Live Preview Mode -->
+            <div id="composerPreviewPane" class="preview-pane hidden">
+              <div class="preview-banner-note">Live Preview — How users will see this post on the Blog page</div>
+              <div id="livePreviewContent"></div>
+              <div class="composer-actions">
+                <button type="button" class="btn-secondary" id="backToEditorBtn">← Continue Editing</button>
+                <button type="button" class="btn btn-orange" id="publishFromPreviewBtn">🚀 Publish to Blog Immediately</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: BACKUP & TOOLS -->
+        <section id="section-tools" class="admin-section hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Blog Data Backup &amp; Management</h3>
+                <p>Export your blog posts as a JSON backup, import posts from another device, or restore starter articles.</p>
+              </div>
+            </div>
+
+            <div class="tools-grid">
+              <div class="tool-box">
+                <div class="tool-ico">⬇️</div>
+                <h4>Export Blog Posts</h4>
+                <p>Download all your published posts and drafts into a single `.json` backup file.</p>
+                <button type="button" class="btn btn-blue" id="exportJsonBtn">Download JSON Backup</button>
+              </div>
+
+              <div class="tool-box">
+                <div class="tool-ico">⬆️</div>
+                <h4>Import Blog Posts</h4>
+                <p>Restore posts from a previously exported Coltekbiz blog `.json` file.</p>
+                <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+                <button type="button" class="btn btn-orange" id="importJsonBtn">Select JSON File</button>
+              </div>
+
+              <div class="tool-box">
+                <div class="tool-ico">🔄</div>
+                <h4>Restore Starter Articles</h4>
+                <p>Reset the blog back to the 4 default Coltekbiz JAMB, WAEC, NYSC, and ICT articles.</p>
+                <button type="button" class="btn-danger-outline" id="resetDemoBtn">Restore Default Posts</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay hidden" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMessage">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn-danger" id="confirmOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../blog-store.js"></script>
+  <script src="../admin.js"></script>
+</body>
+
+</html>

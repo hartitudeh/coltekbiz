@@ -133,3 +133,50 @@ document.querySelectorAll(".buy").forEach(b => b.addEventListener("click", () =>
 }));
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ===== Homepage Latest Blog Preview (syncs live with Admin Dashboard) =====
+(function initHomeBlogPreview() {
+  const Blog = window.ColtekbizBlog;
+  const container = document.getElementById("homeBlogGrid");
+  if (!Blog || !container) return;
+
+  function renderHomePosts() {
+    const posts = Blog.getPosts({ includeDrafts: false }).slice(0, 3);
+    if (!posts.length) {
+      container.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">No blog articles published yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = posts.map(post => {
+      const coverUrl = Blog.resolveAssetUrl(post.coverImage, false);
+      const theme = Blog.getCategoryTheme(post.category);
+      const thumbInner = coverUrl
+        ? `<img src="${Blog.escapeHtml(coverUrl)}" alt="${Blog.escapeHtml(post.title)}" loading="lazy" />`
+        : `<div style="width:100%;height:100%;background:${theme.bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;"><span style="font-size:2.4rem;">${theme.icon}</span></div>`;
+
+      return `
+        <a class="home-blog-card" href="blog/?post=${encodeURIComponent(post.slug)}">
+          <div class="home-blog-thumb">
+            <span class="home-blog-cat">${Blog.escapeHtml(post.category)}</span>
+            ${thumbInner}
+          </div>
+          <div class="home-blog-body">
+            <div class="home-blog-meta">
+              <span>📅 ${Blog.escapeHtml(Blog.formatDate(post.createdAt))}</span>
+              <span>⏱ ${Blog.escapeHtml(Blog.estimateReadTime(post.content))}</span>
+            </div>
+            <h4>${Blog.escapeHtml(post.title)}</h4>
+            <p>${Blog.escapeHtml(post.excerpt)}</p>
+            <span class="home-blog-link">Read Article →</span>
+          </div>
+        </a>`;
+    }).join("");
+  }
+
+  renderHomePosts();
+  Blog.subscribe((event) => {
+    if (event && event.type !== "post_viewed") {
+      renderHomePosts();
+    }
+  });
+})();
